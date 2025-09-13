@@ -1,172 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AutoFix Ultimate — DIY Car Repair & Maintenance</title>
-<meta name="description" content="DIY car repair, diagnostics, maintenance schedules, tool reviews, and buying guides. Step‑by‑step tutorials for beginners and enthusiasts." />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>
-  :root{--bg:#0b0d10;--card:#151a21;--muted:#8ea0b2;--brand:#2bd576;--txt:#f2f4f6}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
-  header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#0f1318,#0b0d10 70%);border-bottom:1px solid #1f2630;padding:18px 14px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 12px}
-  .brand{display:flex;gap:10px;align-items:center}
-  .logo{width:36px;height:36px;border-radius:10px;background:radial-gradient(70% 70% at 30% 30%,#39ff9f 0%,#0b0d10 70%);box-shadow:0 0 40px rgba(43,213,118,.35)}
-  .brand h1{font-size:20px;margin:0;letter-spacing:.3px}
-  nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  nav button, .pill{background:#1a2029;border:1px solid #263041;color:var(--txt);padding:8px 12px;border-radius:999px;cursor:pointer}
-  nav button.active{outline:2px solid var(--brand);border-color:transparent}
-  main{padding:24px 0}
-  .controls{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-  .controls input[type="search"], .controls select{background:#0f1317;border:1px solid #263041;border-radius:10px;color:var(--txt);padding:10px 12px;min-width:220px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  article{background:var(--card);border:1px solid #1f2630;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-  .thumb{aspect-ratio:16/9;background:#0f1317;display:block;width:100%;object-fit:cover}
-  .pad{padding:14px}
-  h2{font-size:18px;margin:0 0 8px}
-  .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:10px}
-  .stars{font-size:12px;color:#ffd66b}
-  .disclosure{background:#10241a;border:1px solid #1f3b2a;color:#bfe9cf;padding:10px 12px;border-radius:10px;margin:16px 0}
-  .subscribe{background:#10131a;border:1px dashed #263041;padding:16px;border-radius:14px;margin:18px 0}
-  .subscribe input[type="email"]{background:#0b0e13;border:1px solid #263041;border-radius:8px;color:var(--txt);padding:10px 12px;width:100%;max-width:340px}
-  .btn{background:var(--brand);border:0;color:#062d13;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-  footer{color:#98a6b6;border-top:1px solid #1f2630;padding:28px 0;margin-top:28px}
-  .ad{background:#0f1317;border:1px solid #263041;border-radius:10px;padding:16px;text-align:center;color:#9fb0c4}
-  @media (prefers-color-scheme: light){:root{--bg:#f5f7fb;--card:#ffffff;--txt:#0b1220}}
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "AutoFix Ultimate",
-  "url": "https://example.com/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://example.com/?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo" aria-hidden="true"></div>
-      <h1>AutoFix Ultimate</h1>
-    </div>
-    <nav aria-label="Categories">
-      <button class="pill active" data-category="all">All</button>
-      <button class="pill" data-category="maintenance">Maintenance</button>
-      <button class="pill" data-category="diagnostics">Diagnostics</button>
-      <button class="pill" data-category="repairs">DIY Repairs</button>
-      <button class="pill" data-category="tools">Tools & Reviews</button>
-      <button class="pill" data-category="buying">Buying Guides</button>
-    </nav>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search: brake pads, P0420, oil change…" />
-      <select id="sort">
-        <option value="recent">Sort: Most recent</option>
-        <option value="alpha">Sort: A → Z</option>
-      </select>
-      <button id="refresh" class="pill">Refresh</button>
-    </div>
-    <div class="disclosure">Disclosure: We use affiliate links to tools and parts (Amazon, eBay Motors). This supports the site at no extra cost to you.</div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="subscribe" aria-labelledby="sub-title">
-    <h2 id="sub-title">Subscribe for weekly repair tips</h2>
-    <form id="sub-form">
-      <input type="email" placeholder="you@example.com" required />
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-  </section>
-
-  <div class="ad" role="complementary">Ad space / future Google AdSense</div>
-
-  <section class="grid" id="grid" aria-live="polite"></section>
-</main>
-
-<footer>
-  <div class="wrap">
-    © 2025 AutoFix Ultimate — DIY Car Repair & Maintenance
-  </div>
-</footer>
-
 <script>
-  const grid = document.getElementById('grid');
-  const searchInput = document.getElementById('search');
-  const sortSelect = document.getElementById('sort');
-  const refreshBtn = document.getElementById('refresh');
-  const catButtons = [...document.querySelectorAll('nav button')];
-  let POSTS = [];
-  let currentCategory = 'all';
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('search');
+const sortSelect = document.getElementById('sort');
+const refreshBtn = document.getElementById('refresh');
+const catButtons = [...document.querySelectorAll('nav button')];
+let POSTS = [];
+let currentCategory = 'all';
 
-  async function loadPosts(){
-    try{
-      const res = await fetch('posts.json?_=' + Date.now());
-      POSTS = await res.json();
-      render();
-    }catch(e){
-      console.error('Failed to load posts.json', e);
-      grid.innerHTML = `<div class="ad">Could not load posts.json. Place it next to index.html. Example structure is available on request.</div>`;
-    }
-  }
 
-  function render(){
-    let filtered = POSTS.slice();
-    const q = searchInput.value.trim().toLowerCase();
-    if(currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
-    if(q) filtered = filtered.filter(p => (p.title + ' ' + p.text + ' ' + (p.tags||[]).join(' ')).toLowerCase().includes(q));
-    if(sortSelect.value === 'alpha') filtered.sort((a,b)=>a.title.localeCompare(b.title));
-    else filtered.sort((a,b)=> new Date(b.date||0) - new Date(a.date||0));
+async function loadPosts(){
+try{
+const res = await fetch('posts.json', { cache: 'no-store' });
+if(!res.ok) throw new Error('HTTP ' + res.status);
+POSTS = await res.json();
+console.log('posts.json loaded:', POSTS.length, 'items');
+render();
+}catch(e){
+console.error('Failed to load posts.json:', e);
+grid.innerHTML = `<div class="ad">Couldn't load <code>posts.json</code>. Make sure the file exists in the same folder as <code>index.html</code>. If you see this on GitHub Pages, open <code>https://${location.host}${location.pathname.replace(/index\.html$/,'')}posts.json</code> in a new tab — it should show JSON.</div>`;
+}
+}
 
-    grid.innerHTML = '';
-    for(const p of filtered){
-      const card = document.createElement('article');
-      const stars = '★'.repeat(Math.round(p.rating||5)) + '☆'.repeat(5-Math.round(p.rating||5));
-      card.innerHTML = `
-        ${p.image?`<img class="thumb" loading="lazy" src="${p.image}" alt="${p.title}">`:''}
-        <div class="pad">
-          <h2>${p.title}</h2>
-          <div class="meta">
-            <span>${(p.category||'general').replace(/\b\w/g,m=>m.toUpperCase())}</span>
-            <span>•</span>
-            <span>${p.time||'5 min read'}</span>
-            <span class="stars" aria-label="rating">${stars}</span>
-          </div>
-          <p>${p.text}</p>
-          ${p.affiliate?`<p><a class="btn" href="${p.affiliate}" target="_blank" rel="nofollow noopener">View recommended tool/part</a></p>`:''}
-          ${p.steps?`<details><summary>Steps</summary><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`:''}
-          ${p.tags?`<p class="meta">Tags: ${p.tags.map(t=>`<span class="pill" style="pointer-events:none">${t}</span>`).join(' ')}</p>`:''}
-        </div>`;
-      grid.appendChild(card);
-    }
-    if(!filtered.length){
-      grid.innerHTML = '<div class="ad">No posts match your filters. Try another category or clear the search.</div>'
-    }
-  }
 
-  // Events
-  searchInput.addEventListener('input', render);
-  sortSelect.addEventListener('change', render);
-  refreshBtn.addEventListener('click', loadPosts);
-  catButtons.forEach(btn=>btn.addEventListener('click',()=>{
-    catButtons.forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCategory = btn.dataset.category;
-    render();
-  }))
-  document.getElementById('sub-form').addEventListener('submit', e=>{
-    e.preventDefault();
-    alert('Thanks! You are subscribed.');
-  });
+function render(){
+let filtered = POSTS.slice();
+const q = searchInput.value.trim().toLowerCase();
+if(currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+if(q) filtered = filtered.filter(p => (p.title + ' ' + p.text + ' ' + (p.tags||[]).join(' ')).toLowerCase().includes(q));
+if(sortSelect.value === 'alpha') filtered.sort((a,b)=>a.title.localeCompare(b.title));
+else filtered.sort((a,b)=> new Date(b.date||0) - new Date(a.date||0));
 
-  loadPosts();
+
+grid.innerHTML = '';
+for(const p of filtered){
+const card = document.createElement('article');
+const stars = '★'.repeat(Math.round(p.rating||5)) + '☆'.repeat(5-Math.round(p.rating||5));
+card.innerHTML = `
+${p.image?`<img class="thumb" loading="lazy" src="${p.image}" alt="${p.title}">`:''}
+<div class="pad">
+<h2>${p.title}</h2>
+<div class="meta">
+<span>${(p.category||'general').replace(/\b\w/g,m=>m.toUpperCase())}</span>
+<span>•</span>
+<span>${p.time||'5 min read'}</span>
+<span class="stars" aria-label="rating">${stars}</span>
+</div>
+<p>${p.text}</p>
+${p.affiliate?`<p><a class="btn" href="${p.affiliate}" target="_blank" rel="nofollow noopener">View recommended tool/part</a></p>`:''}
+${p.steps?`<details><summary>Steps</summary><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`:''}
+${p.tags?`<p class="meta">Tags: ${p.tags.map(t=>`<span class="pill" style="pointer-events:none">${t}</span>`).join(' ')}</p>`:''}
+</div>`;
+grid.appendChild(card);
+}
+if(!filtered.length){
+grid.innerHTML = '<div class="ad">No posts match your filters. Try another category or clear the search.</div>'
+}
+}
+
+
+// Events
+searchInput.addEventListener('input', render);
+sortSelect.addEventListener('change', render);
+refreshBtn.addEventListener('click', loadPosts);
+catButtons.forEach(btn=>btn.addEventListener('click',()=>{
+catButtons.forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+currentCategory = btn.dataset.category;
+render();
+}))
+document.getElementById('sub-form').addEventListener('submit', e=>{
+e.preventDefault();
+alert('Thanks! You are subscribed.');
+});
+
+
+loadPosts();
 </script>
 </body>
 </html>
