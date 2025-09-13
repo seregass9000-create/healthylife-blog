@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Engine Oil Change (5W-30)",
+    "text": "Tools required, drain & fill procedure, torque specs, and how to reset the service reminder.",
+    "category": "maintenance",
+    "time": "7 min read",
+    "rating": 5,
+    "affiliate": "https://www.amazon.com/dp/B0OILKIT01",
+    "steps": [
+      "Warm the engine for 3–5 minutes",
+      "Lift the car and secure on jack stands",
+      "Remove drain plug and old filter",
+      "Install new crush washer & torque drain plug",
+      "Fill with specified oil, check level",
+      "Reset service reminder"
+    ],
+    "tags": ["oil", "filter", "torque"],
+    "date": "2025-09-10"
+  },
+  {
+    "title": "Front Brake Pads Replacement",
+    "text": "Safely replace front pads, apply brake grease, and bed-in procedure.",
+    "category": "maintenance",
+    "time": "8 min read",
+    "rating": 5,
+    "affiliate": "https://www.amazon.com/dp/B0BRAKEPAD1",
+    "steps": ["Loosen lug nuts", "Lift & support vehicle", "Compress caliper piston", "Swap pads & clips", "Torque wheel nuts", "Bed-in pads"],
+    "tags": ["brakes", "pads", "safety"],
+    "date": "2025-09-08"
+  },
+  {
+    "title": "Spark Plug Replacement",
